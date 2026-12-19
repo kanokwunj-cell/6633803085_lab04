@@ -17,72 +17,65 @@
 
             // Exercise 2: Add Numbers
             function addNumbers(){
-                var num1 = parseFloat($("#addNumbersForm input[name=num1]").val());
-                var num2 = parseFloat($("#addNumbersForm input[name=num2]").val());
+                var num1 = parseFloat($("#addNumbersForm input[name='num1']").val());
+                var num2 = parseFloat($("#addNumbersForm input[name='num2']").val());
 
                 var answer = num1 + num2;
 
-                $("#addNumbersForm input[name=answer1]").val(answer);
+            $("#addNumbersForm input[name='answer1']").val(answer);
             }
 
             // Exercise 3: Prime Number
             function isPrime(){
-                var number = parseInt($("#isPrimeForm input[name=numberPrime]").val());
-                var result = true;
+                var num = parseInt($("#isPrimeForm input[name='numberPrime']").val());
+                var prime = true;
 
-                if(number <= 1){
-                    result = false;
-                }
-                else{
-                    for(var i = 2; i < number; i++){
-                        if(number % i == 0){
-                            result = false;
-                            break;
-                        }
-                    }
-                }
-
-                if(result == true){
-                    $("#isPrimeForm input[name=answer2]").val("Prime - จำนวนเฉพาะ");
-                }
-                else{
-                    $("#isPrimeForm input[name=answer2]").val("Not Prime - ไม่ใช่จำนวนเฉพาะ");
-                }
+            if(num < 2){
+                prime = false;
+                } else {
+            for(var i = 2; i < num; i++){
+            if(num % i == 0){
+                prime = false;
+                break;
             }
+        }
+    }
 
+    if(prime){
+        $("#isPrimeForm input[name='answer2']").val("เป็นจำนวนเฉพาะ");
+    } else {
+        $("#isPrimeForm input[name='answer2']").val("ไม่เป็นจำนวนเฉพาะ");
+    }
+}
             // Exercise 4: Random Number
             var randomNumber = Math.round(Math.random()*100);
             var numberOfGuess = 0;
 
             function checkGuess(){
-                var guess = parseInt($("#numberGuess").val());
+    var guess = parseInt($("#numberGuess").val());
 
-                numberOfGuess++;
+    numberOfGuess++;
 
-                $("#guessCounter").text(numberOfGuess);
+    $("#guessCounter").text(numberOfGuess);
 
-                if(guess > randomNumber){
-                    $("#guessStatus").text("สูงเกิน");
-                    $("#guessStatus").css("color", "black");
-                    $("#guessStatus").css("font-weight", "normal");
-                }
-                else if(guess < randomNumber){
-                    $("#guessStatus").text("ต่ำเกิน");
-                    $("#guessStatus").css("color", "black");
-                    $("#guessStatus").css("font-weight", "normal");
-                }
-                else{
-                    $("#guessStatus").text("ถูกต้อง!!");
-                    $("#guessStatus").css("color", "red");
-                    $("#guessStatus").css("font-weight", "bold");
-                }
-            }
+    if(guess > randomNumber){
+        $("#guessStatus").text("สูงเกิน");
+        $("#guessStatus").css("color", "black");
+    } else if(guess < randomNumber){
+        $("#guessStatus").text("ต่ำเกิน");
+        $("#guessStatus").css("color", "black");
+    } else {
+        $("#guessStatus").html("<b>ถูกต้อง!!</b>");
+        $("#guessStatus").css("color", "red");
+    }
+}
 
             // Exercise 5: Background Color
             function backgroundForm(){
-                var color = $("input[name=backgroundRadio]:checked").val();
-                $("body").css("background-color", color);
-            }
+    var color = $("input[name='backgroundRadio']:checked").val();
+
+    $("body").css("background-color", color);
+}
 
         </script>
     </head>
@@ -148,24 +141,24 @@
             });
 
             // 2. Add Numbers
-            $("#addNumbersForm input[type=button]").on("click", function(){
-                addNumbers();
-            });
+$("#addNumbersForm input[type=button]").on("click", function(){
+    addNumbers();
+});
 
-            // 3. Prime Number
-            $("#isPrimeForm input[type=button]").on("click", function(){
-                isPrime();
-            });
+// 3. Prime Number
+$("#isPrimeForm input[type=button]").on("click", function(){
+    isPrime();
+});
 
-            // 4. Random Number
-            $("#numberGuessForm input[type=button]").on("click", function(){
-                checkGuess();
-            });
+// 4. Random Number
+$("#numberGuessForm input[type=button]").on("click", function(){
+    checkGuess();
+});
 
-            // 5. Background Color
-            $("input[name=backgroundRadio]").on("change", function(){
-                backgroundForm();
-            });
+// 5. Background Color
+$("input[name='backgroundRadio']").on("change", function(){
+    backgroundForm();
+});
 
         </script>
     </body>
